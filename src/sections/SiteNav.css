@@ -1,0 +1,33 @@
+/* SiteNav — every value comes from tokens.css */
+.sn-root{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:0 var(--container-x);background-color:#ffffff;background-image:radial-gradient(var(--grain) 1.1px,transparent 1.6px);background-size:var(--space-6) var(--space-6);color:var(--foreground);translate:0 0;transition:translate .35s cubic-bezier(.2,.9,.25,1),border-color .25s;border-bottom:var(--border-2) solid transparent}
+.sn-root.is-hidden{translate:0 -120%}
+.sn-root.is-solid{border-bottom-color:var(--border)}
+.sn-brand{display:flex;align-items:center;gap:var(--space-3);color:inherit}
+.sn-stamp{position:relative;width:44px;height:44px;flex:none;border-radius:var(--radius-full);border:var(--border-2) solid var(--primary);color:var(--primary);display:grid;place-items:center;font:400 18px/1 var(--font-heading);letter-spacing:.04em;transform:rotate(-8deg);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.sn-stamp::after{content:"";position:absolute;inset:3px;border:var(--border-1) dashed var(--primary);border-radius:var(--radius-full);opacity:.55}
+.sn-brand:hover .sn-stamp{transform:rotate(8deg) scale(1.06)}
+.sn-name{font-family:var(--font-heading);font-size:var(--heading-sub-size);line-height:1;color:var(--foreground)}
+.sn-links{display:flex;align-items:center;gap:var(--space-10);list-style:none;margin:0;padding:0}
+.sn-link{position:relative;display:inline-block;padding:var(--space-2) var(--space-0-5);color:var(--foreground);font-family:var(--font-heading);font-size:var(--nav-link-size);line-height:1;letter-spacing:0;transition:color .25s,transform .3s cubic-bezier(.2,1.4,.4,1)}
+.sn-link:hover{color:var(--primary);transform:translateY(-1px) rotate(-1.5deg)}
+.sn-link.is-active{color:var(--primary)}
+.sn-sq{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:7px;overflow:visible;pointer-events:none}
+.sn-sq path{fill:none;stroke:var(--primary);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .45s ease,opacity .2s}
+.sn-link:hover .sn-sq path,.sn-sq.is-on path{stroke-dashoffset:0;opacity:1}
+.sn-link.is-cta{border:var(--border-2) solid var(--primary);color:var(--primary);padding:var(--space-3) var(--space-5);border-radius:var(--radius-full);transform:rotate(-2.5deg)}
+.sn-link.is-cta:hover,.sn-link.is-cta.is-active{background:var(--primary);color:var(--primary-foreground);transform:rotate(1.5deg) scale(1.04)}
+.sn-link:focus-visible,.sn-menu:focus-visible,.sn-brand:focus-visible,.sn-big a:focus-visible{outline:var(--border-2) dashed var(--ring);outline-offset:var(--space-1)}
+.sn-menu{min-height:44px;font-family:var(--font-heading);font-size:var(--nav-link-size);line-height:1;letter-spacing:0;color:var(--primary);background:transparent;border:var(--border-2) solid var(--primary);border-radius:var(--radius-full);padding:var(--space-2) var(--space-5);transform:rotate(-2deg);transition:background .25s,color .25s}
+.sn-menu:hover{background:var(--primary);color:var(--primary-foreground)}
+.sn-sheet{position:fixed;inset:0;z-index:1000;background-color:var(--secondary);color:var(--foreground);display:flex;flex-direction:column;padding:var(--space-5) var(--container-x) var(--space-8);animation:sn-in .35s ease both;overflow:auto}
+.sn-sheet-top{display:flex;align-items:center;justify-content:space-between;min-height:var(--space-14)}
+.sn-big{list-style:none;margin:auto 0;padding:var(--space-6) 0}
+.sn-big li{overflow:hidden}
+.sn-big a{display:flex;align-items:baseline;gap:var(--space-4);color:var(--foreground);font:400 clamp(56px,15vw,112px)/1.08 var(--font-heading);letter-spacing:.02em;animation:sn-up .55s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i) * 70ms + 120ms);transition:color .2s}
+.sn-big a:hover,.sn-big a.is-active{color:var(--primary)}
+.sn-big em{font-family:var(--font-body);font-size:var(--eyebrow-size);font-style:normal;color:var(--primary);transform:translateY(-.9em)}
+.sn-note{margin:0;font-family:var(--font-heading);font-size:var(--heading-sub-size);color:var(--text-accent);transform:rotate(-2deg)}
+@keyframes sn-in{from{opacity:0}to{opacity:1}}
+@keyframes sn-up{from{transform:translateY(105%)}to{transform:none}}
+@media (max-width:599px){.sn-stamp{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.sn-root,.sn-root *,.sn-sheet,.sn-sheet *{animation:none!important;transition:none!important}}

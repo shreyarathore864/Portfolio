@@ -1,0 +1,45 @@
+.mo{background-color:var(--background)}
+.mo-board{position:relative;list-style:none;margin:var(--space-12) auto 0;padding:0;width:1100px;max-width:100%;height:680px}
+.mo-item,.mo-deco{position:absolute;left:calc(var(--x) / 1100 * 100%);top:calc(var(--y) * 1px);width:calc(var(--w) / 1100 * 100%);z-index:1}
+.mo-deco{transform:rotate(var(--r));pointer-events:none}
+.mo-item:hover,.mo-item:focus-within,.mo-item.is-open{z-index:30}
+.mo-btn{display:block;width:100%;padding:0;background:none;border:0;border-radius:var(--radius-md)}
+.mo-btn:focus-visible{outline:var(--border-3) dashed var(--ring);outline-offset:var(--space-1)}
+.mo-btn img{width:100%;height:auto;filter:drop-shadow(0 10px 10px var(--shadow-soft));transition:transform .25s}
+.mo-item:hover .mo-btn img,.mo-item:focus-within .mo-btn img,.mo-item.is-open .mo-btn img{transform:scale(1.07)}
+.mo-item.is-spin:hover .mo-btn img{animation:mo-spin 6s linear infinite}
+@keyframes mo-spin{to{transform:rotate(360deg)}}
+.mo-pop{position:absolute;left:50%;top:calc(100% + var(--space-3));width:260px;margin-left:-130px;background:var(--popover);color:var(--popover-foreground);padding:var(--space-5);box-shadow:var(--shadow-hard-sm);text-align:left;opacity:0;visibility:hidden;transform:translateY(6px) rotate(-2deg);transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.mo-item.pop-up .mo-pop{top:auto;bottom:calc(100% + var(--space-3))}
+.mo-item:hover .mo-pop,.mo-item:focus-within .mo-pop,.mo-item.is-open .mo-pop{opacity:1;visibility:visible;transform:translateY(0) rotate(-2deg)}
+.mo-kicker{font-family:var(--font-body);font-size:var(--eyebrow-size);color:var(--text-accent)}
+.mo-label{font-family:var(--font-heading);font-size:var(--heading-card-size);line-height:1.1}
+.mo-text{margin-top:var(--space-2);font-size:var(--body-sm-size);line-height:var(--body-sm-lh);color:var(--text-secondary)}
+.mo-song{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4);background:var(--accent);color:var(--accent-foreground);border-radius:var(--radius-md);box-shadow:var(--shadow-soft-md);transform:rotate(-4deg);text-align:left}
+.mo-song-top{display:flex;gap:var(--space-3);align-items:center;font-family:var(--font-heading);font-size:var(--heading-sub-size);line-height:1}
+.mo-song-top img{width:62px;flex:none;filter:none}
+.mo-song-top em{display:block;font-style:normal;text-transform:none;font-size:var(--eyebrow-size);margin-bottom:var(--space-1)}
+.mo-song-bar{height:4px;border-radius:var(--radius-full);background:color-mix(in srgb,var(--accent-foreground) 35%,transparent)}
+.mo-song-bar i{display:block;width:35%;height:100%;border-radius:inherit;background:var(--accent-foreground)}
+.mo-song-bot{display:flex;justify-content:space-between;align-items:center;font-size:var(--caption-size)}
+.mo-song-bot b{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--radius-full);background:var(--accent-foreground);color:var(--accent);font-size:12px}
+.mo-code{position:absolute;left:calc(22 / 1100 * 100%);top:510px;width:calc(240 / 1100 * 100%);text-align:center}
+.mo-code img{width:100%;border-radius:var(--radius-sm)}
+.mo-code-k{margin-top:var(--space-2);font-family:var(--font-body);font-size:var(--eyebrow-size);color:var(--text-accent)}
+.mo-code-s{font-size:var(--caption-size);color:var(--text-secondary)}
+@media (max-width:1023px){
+.mo-board{height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8) var(--space-5);align-items:center}
+.mo-item,.mo-code{position:relative;left:auto;top:auto;width:auto}
+.mo-item .mo-btn img{max-height:150px;width:auto;max-width:100%;margin:0 auto}
+.mo-item.is-song,.mo-code{grid-column:span 3;max-width:320px;justify-self:center;width:100%}
+.mo-deco{display:none}
+.mo-pop,.mo-item.pop-up .mo-pop{top:calc(100% + var(--space-2));bottom:auto;width:min(260px,80vw);margin-left:0;left:50%;translate:-50% 0}
+}
+@media (max-width:599px){.mo-board{grid-template-columns:repeat(2,minmax(0,1fr))}.mo-item.is-song,.mo-code{grid-column:span 2}}
+@media (prefers-reduced-motion:reduce){.mo-item.is-spin:hover .mo-btn img{animation:none}}
+.mo{overflow-x:clip}
+@media (max-width:599px){
+.mo-item:nth-child(odd) .mo-pop{left:0;translate:0 0}
+.mo-item:nth-child(even) .mo-pop{left:auto;right:0;translate:0 0}
+.mo-item.is-song .mo-pop{left:50%;right:auto;translate:-50% 0}
+}

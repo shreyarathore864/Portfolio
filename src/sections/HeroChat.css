@@ -1,0 +1,38 @@
+/* HeroChat — modern hero modelled on the Mainframe reference (clean sans, red stage, pill buttons) */
+@font-face{font-family:"Inter";src:url("/fonts/inter-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("/fonts/inter-500.woff2") format("woff2");font-weight:500;font-display:swap}
+.hc-root{--hc-font:"Inter","Helvetica Neue",Arial,sans-serif;position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 40px;color:#fff;font-family:var(--hc-font);
+  background-color:var(--hc-tone,var(--primary));transition:background-color .35s ease;
+  background-image:radial-gradient(120% 90% at 72% 55%,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 42%,rgba(0,0,0,.22) 100%)}
+.hc-stage{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hc-frame{position:absolute;bottom:0;right:6vw;height:min(94%,1000px);width:auto;max-width:56vw;object-fit:contain;object-position:bottom;opacity:0;transform:translateY(8px) scale(.99);transition:opacity .22s ease,transform .3s ease;filter:drop-shadow(0 30px 40px rgba(60,0,0,.25))}
+.hc-frame.is-on{opacity:1;transform:none}
+.hc-char-wrap{position:absolute;inset:0;perspective:1200px}
+.hc-char{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.hc-char .hc-frame{transition:none;animation:hc-float 6s ease-in-out infinite}
+@keyframes hc-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hc-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.hc-content{position:relative;z-index:1;max-width:576px}
+.hc-intro{margin:0 0 24px;font-size:clamp(18px,4vw,26px);line-height:1.3;font-weight:400;filter:blur(4px);user-select:none;pointer-events:none}
+.hc-type{margin:0 0 24px;font-size:clamp(18px,4vw,26px);line-height:1.35;font-weight:400;min-height:2.7em}
+.hc-cursor{display:inline-block;width:2px;height:1.1em;background:#fff;vertical-align:middle;margin-left:2px;animation:hc-blink 1s step-end infinite}
+@keyframes hc-blink{0%,100%{opacity:1}50%{opacity:0}}
+.hc-pills{display:flex;flex-wrap:wrap;row-gap:4px;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.hc-pills.is-on{opacity:1;transform:none}
+.hc-pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#000;border:1px solid rgba(0,0,0,.1);border-radius:9999px;font:400 15px/1.4 var(--hc-font);padding:.3em 20px;margin:0 .2em .4em;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
+.hc-pill:hover,.hc-pill:focus-visible{background:#000;color:#fff}
+.hc-pill:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hc-pill-outline{background:transparent;color:#fff;border-color:#fff}
+.hc-pill-outline:hover,.hc-pill-outline:focus-visible{background:#fff;color:#000}
+.hc-pill-outline u{text-underline-offset:1px}
+.hc-copied{font-size:13px}
+.hc-hint{position:absolute;z-index:1;left:40px;bottom:24px;margin:0;font:400 13px var(--hc-font);opacity:.7}
+@media (prefers-reduced-motion:reduce){.hc-cursor{animation:none}.hc-pills,.hc-frame{transition:none}.hc-char .hc-frame{animation:none}}
+@media (max-width:767px){
+  .hc-root{justify-content:flex-end;padding:0 20px 48px}
+  .hc-frame{right:50%;transform:translateX(50%);height:46%;max-width:80vw;bottom:auto;top:40px}
+  .hc-frame.is-on{transform:translateX(50%)}
+  .hc-pill{font-size:13px;padding:.3em 16px}
+  .hc-hint{display:none}
+}
+@media (min-width:640px) and (max-width:767px){.hc-root{padding:0 32px 48px}}

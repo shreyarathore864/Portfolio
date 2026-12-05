@@ -1,0 +1,17 @@
+.scribble{position:relative;display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-5);margin-left:calc(-1 * var(--space-5));color:var(--primary)}
+.scribble-t,.scribble-arr{position:relative;z-index:1}
+.scribble-arr{display:inline-block;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.scribble:hover,.scribble:focus-visible{color:var(--primary)}
+.scribble:hover .scribble-arr,.scribble:focus-visible .scribble-arr{transform:translateX(var(--space-1-5,6px))}
+.scribble-loop{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.scribble-loop path{fill:none;stroke:var(--primary);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.scribble:hover .scribble-loop path,.scribble:focus-visible .scribble-loop path,.scribble:active .scribble-loop path{animation:scribble-redraw .8s cubic-bezier(.4,.1,.2,1) both}
+@keyframes scribble-redraw{from{opacity:1;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
+.scribble:focus-visible{outline:var(--border-2) dashed var(--ring);outline-offset:var(--space-1)}
+@media (prefers-reduced-motion:reduce){.scribble:hover .scribble-loop path,.scribble:focus-visible .scribble-loop path{animation:none;stroke-dashoffset:0;opacity:1}}
+
+/* Tertiary link (text + arrow) — same type as .scribble, for links inside cards/pages */
+.link-tertiary{display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-heading);font-size:var(--button-size);line-height:1.1;color:var(--primary);text-decoration:none}
+.link-tertiary .lt-t{border-bottom:2px solid currentColor;padding-bottom:2px}
+.link-tertiary .lt-a{display:inline-block;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.link-tertiary:hover .lt-a,.link-tertiary:focus-visible .lt-a{transform:translateX(6px)}

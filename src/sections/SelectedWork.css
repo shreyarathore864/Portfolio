@@ -1,0 +1,62 @@
+/* SelectedWork — ported from Framer; tokens only */
+
+.wk-root,.wk-root *{box-sizing:border-box}
+.wk-root{position:relative;width:100%;padding:var(--section-y) var(--container-x);font-family:var(--font-body);color:var(--foreground);overflow:hidden}
+.wk-inner{max-width:var(--container-wide);margin:0 auto}
+.wk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 32px;flex-wrap:wrap;margin-bottom:var(--section-gap)}
+.wk-eyebrow{margin:0 0 var(--space-3);font-family:var(--font-body);font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);color:var(--text-secondary)}
+.wk-h2{margin:0;font-family:var(--font-heading);font-size:var(--heading-section-size);line-height:var(--heading-section-lh);color:var(--foreground);max-width:10em}
+.wk-intro{margin:0;max-width:340px;font-family:var(--font-body);font-size:var(--body-lg-size);line-height:var(--body-lg-lh);font-weight:var(--body-lg-weight);color:var(--text-secondary)}
+.wk-arw{transition:translate .2s,opacity .2s}
+.wk-arw-l:not(:disabled):hover{translate:-8px 0}
+.wk-arw-r:not(:disabled):hover{translate:8px 0}
+.wk-link{transition:gap .25s}
+.wk-link:hover{opacity:.8}
+.wk-book,.wk-page{user-select:none;-webkit-user-select:none}
+.wk-book a,.wk-book button,.wk-root a,.wk-root button{cursor:pointer}
+.wk-root button:focus-visible,.wk-root a:focus-visible{outline:var(--border-2) dashed var(--ring);outline-offset:var(--space-1)}
+@media (max-width:899px){.wk-intro{max-width:none}}
+@media (prefers-reduced-motion:reduce){.wk-arw{transition:none}}
+
+/* divider tabs: grey paper tabs standing above the page, the page edge in front of them */
+.wk-ptabs{display:flex;align-items:flex-end;justify-content:space-between}
+.wk-ptab{position:relative;aspect-ratio:512/118;padding:0;border:0;transform-origin:50% 100%;transition:transform .2s ease}
+.wk-ptab span{position:absolute;inset:18% 0 0;display:grid;place-items:center;font-family:var(--font-heading);font-size:clamp(12px,1.15vw,19px);line-height:1;color:#5b5a57}
+.wk-ptab.is-on span{color:var(--primary)}
+.wk-ptab:hover{transform:scaleY(1.08)}
+
+/* app in a phone, on a soft page */
+.wk-show{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:4%;padding:7% 6% 6%;border-radius:14px;overflow:hidden;
+  background:radial-gradient(60% 40% at 20% 18%,rgba(255,255,255,.9),transparent 70%),radial-gradient(55% 35% at 85% 70%,rgba(255,255,255,.75),transparent 70%),radial-gradient(45% 30% at 30% 92%,rgba(255,255,255,.7),transparent 70%),linear-gradient(160deg,#FFE3C8,#FFC79A 55%,#FFB07A)}
+.wk-show::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(120,60,20,.12) .8px,transparent 1.2px);background-size:6px 6px;mix-blend-mode:multiply;pointer-events:none}
+.wk-show-title{position:relative;z-index:1;margin:0;font-family:var(--font-heading);line-height:1;color:#7A2E0B;letter-spacing:.01em}
+.wk-phone{position:relative;z-index:1;flex:1 1 auto;min-height:0;height:100%;max-height:100%;aspect-ratio:246/500;filter:drop-shadow(0 16px 22px rgba(90,40,10,.26)) drop-shadow(0 3px 6px rgba(0,0,0,.14))}
+.wk-phone-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+/* the glass of the iPhone 16 Pro Max frame: 5.69% / 2.4%, 88.62% x 95.2% */
+.wk-phone-screen{position:absolute;left:5.69%;top:2.4%;width:88.62%;height:95.2%;border-radius:15%/7.2%;overflow:hidden;background:#FFF7EF;container-type:inline-size;display:flex;flex-direction:column}
+.wk-status{flex:none;height:9.6cqw;margin-top:3.4cqw;display:flex;align-items:center;justify-content:space-between;padding:0 8cqw 0 9cqw;color:#141414;z-index:1}
+.wk-carrier{font-family:var(--font-heading);font-size:5.6cqw;line-height:1;white-space:nowrap;color:#C2410C}
+.wk-icons{display:flex;align-items:center;gap:1.8cqw}
+.wk-icons svg{height:3.9cqw;width:auto;fill:currentColor}
+.wk-icons svg:last-child{height:4.3cqw}
+.wk-shots{position:relative;flex:1;min-height:0}
+.wk-shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .5s ease}
+.wk-shots img.is-on{opacity:1}
+.wk-show-dots{position:relative;z-index:1;display:flex;gap:6px}
+.wk-show-dots span{width:6px;height:6px;border-radius:50%;background:rgba(122,46,11,.3);transition:background .3s,width .3s}
+.wk-show-dots span.is-on{width:16px;border-radius:6px;background:#7A2E0B}
+@media (prefers-reduced-motion:reduce){.wk-shots img{transition:none}.wk-ptab{transition:none}}
+.wk-show.is-compact{flex:none;aspect-ratio:3/4.6;padding:8% 10% 6%;border-radius:10px;gap:5%}
+.wk-show.is-compact .wk-show-dots span{width:4px;height:4px}.wk-show.is-compact .wk-show-dots span.is-on{width:10px}
+.wk-ptab.wk-ptab-free{aspect-ratio:512/147}
+.wk-ptab.wk-ptab-free span{inset:10% 0 0}
+.wk-ptab.wk-ptab-free{container-type:inline-size}
+.wk-ptab.wk-ptab-free span{font-size:clamp(12px,17cqw,22px)}
+
+/* divider tabs: drawn in CSS, the same white as the page, so they read as part of the paper */
+.wk-ptab{--tab-paper:#FFFFFF}
+.wk-ptab,.wk-ptab.wk-ptab-free{background:none;filter:drop-shadow(0 -1px 0 rgba(20,20,20,.10)) drop-shadow(1px 0 0 rgba(20,20,20,.06)) drop-shadow(-1px 0 0 rgba(20,20,20,.06)) drop-shadow(0 -3px 4px rgba(20,20,20,.08))}
+.wk-ptab::before{content:"";position:absolute;inset:0;background:var(--tab-paper);clip-path:polygon(9% 100%,15% 12%,20% 2%,80% 2%,85% 12%,91% 100%);border-radius:6px 6px 0 0}
+.wk-ptab span{color:#8a8782}
+.wk-ptab.is-on span{color:var(--primary)}
+.wk-ptab:not(.is-on):hover::before{background:#fdfcfa}

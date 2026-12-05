@@ -1,0 +1,51 @@
+@font-face{font-family:"Schoolbell";src:url("/fonts/schoolbell.woff2") format("woff2");font-weight:400;font-display:swap}
+/* base.css — reset, type styles (mirror the Figma text styles), shared utilities. Only token variables, no raw values. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-body);font-size:var(--body-size);line-height:var(--body-lh);font-weight:var(--body-weight);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--text-accent);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+
+/* Type styles = Figma text styles */
+.t-display{font-family:var(--font-heading);font-size:var(--display-size);line-height:var(--display-lh);font-weight:var(--display-weight);letter-spacing:var(--display-ls)}
+.t-heading-page{font-family:var(--font-heading);font-size:var(--heading-page-size);line-height:var(--heading-page-lh);font-weight:var(--heading-page-weight)}
+.t-heading-section{font-family:var(--font-heading);font-size:var(--heading-section-size);line-height:var(--heading-section-lh);font-weight:var(--heading-section-weight)}
+.t-heading-sub{font-family:var(--font-heading);font-size:var(--heading-sub-size);line-height:var(--heading-sub-lh);font-weight:var(--heading-sub-weight)}
+.t-heading-card{font-family:var(--font-heading);font-size:var(--heading-card-size);line-height:var(--heading-card-lh);font-weight:var(--heading-card-weight)}
+.t-body-lg{font-family:var(--font-body);font-size:var(--body-lg-size);line-height:var(--body-lg-lh);font-weight:var(--body-lg-weight)}
+.t-body{font-family:var(--font-body);font-size:var(--body-size);line-height:var(--body-lh);font-weight:var(--body-weight)}
+.t-body-sm{font-family:var(--font-body);font-size:var(--body-sm-size);line-height:var(--body-sm-lh);font-weight:var(--body-sm-weight)}
+.t-eyebrow{font-family:var(--font-body);font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);letter-spacing:var(--eyebrow-ls);font-weight:var(--eyebrow-weight)}
+.t-caption{font-family:var(--font-body);font-size:var(--caption-size);line-height:var(--caption-lh);font-weight:var(--caption-weight)}
+.t-label{font-family:var(--font-body);font-size:var(--label-size);line-height:var(--label-lh);letter-spacing:var(--label-ls);font-weight:var(--label-weight);text-transform:uppercase}
+.t-button{font-family:var(--font-heading);font-size:var(--button-size);line-height:var(--button-lh);letter-spacing:var(--button-ls);font-weight:var(--button-weight)}
+.t-nav-link{font-family:var(--font-heading);font-size:var(--nav-link-size);line-height:var(--nav-link-lh);letter-spacing:0;font-weight:var(--nav-link-weight)}
+
+/* Paper grain (Figma: grain token) */
+.grain{background-image:radial-gradient(var(--grain) 1.1px,transparent 1.6px);background-size:24px 24px}
+
+/* Layout helpers bound to Layout tokens */
+.section{padding:var(--section-y) var(--container-x)}
+.container{max-width:var(--container-max);margin:0 auto}
+
+/* Focus (shadcn: always visible; Figma: ring token + ring width) */
+:focus-visible{outline:var(--border-3) solid var(--ring);outline-offset:var(--space-0-5)}
+.skip-link{position:absolute;left:var(--space-4);top:-100px;z-index:100;background:var(--primary);color:var(--primary-foreground);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md)}
+.skip-link:focus{top:var(--space-4)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Hero shell: the poster fills one screen (the poster leaves room for the fixed nav itself) */
+.hero-shell{height:100svh;min-height:560px;max-height:1100px}
+html,body{overflow-x:clip}
+section[id],footer{scroll-margin-top:var(--nav-height)}
+
+/* White hero (trial): the hero poster sits on clean white instead of cream */
+.hero-white{--background:#ffffff}
+.hero-white .mph-root{background-image:radial-gradient(var(--grain) 1.1px,transparent 1.6px);background-size:24px 24px}
+
+/* Headings are never bold: Patrick Hand has no bold, so stop the browser faking one */
+h1,h2,h3,h4,h5,h6{font-weight:400}
+html{font-synthesis-weight:none}

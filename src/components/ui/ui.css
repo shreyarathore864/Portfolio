@@ -1,0 +1,40 @@
+/* Shared UI — Figma components: Section Heading, Button, Badge, Field. Tokens only. */
+.sh{max-width:var(--container-default)}
+.sh-center{margin:0 auto;text-align:center}
+.sh-eyebrow{font-family:var(--font-body);font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);letter-spacing:var(--eyebrow-ls);color:var(--text-secondary);margin-bottom:var(--space-3)}
+.sh-title{font-family:var(--font-heading);font-size:var(--heading-section-size);line-height:var(--heading-section-lh);color:var(--foreground);max-width:14em}
+.sh-center .sh-title{margin:0 auto}
+.sh-intro{margin-top:var(--space-5);max-width:36em;font-family:var(--font-body);font-size:var(--body-lg-size);line-height:var(--body-lg-lh);color:var(--text-secondary)}
+.sh-center .sh-intro{margin-left:auto;margin-right:auto}
+
+/* Button (shadcn anatomy: default / outline / ghost; sizes default + sm) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:var(--space-3) var(--space-6);border-radius:var(--radius-full);border:var(--border-1) solid var(--border-subtle);font-family:var(--font-heading);font-size:var(--button-size);line-height:1;letter-spacing:var(--button-ls);cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s,color .2s;text-decoration:none}
+.btn-default{background:var(--primary);color:var(--primary-foreground);border-color:transparent;box-shadow:0 6px 16px rgba(229,38,44,.28)}
+.btn-default:hover{background:var(--accent);color:var(--accent-foreground)}
+.btn-outline{background:var(--card);color:var(--foreground);border-color:var(--border-subtle);box-shadow:var(--shadow-hard-sm)}
+.btn-outline:hover{background:var(--secondary);color:var(--foreground)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible{outline:var(--border-3) solid var(--ring);outline-offset:var(--space-1)}
+.btn:disabled{opacity:var(--opacity-50);cursor:not-allowed;transform:none}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* Badge */
+.badge{display:inline-flex;align-items:center;font-family:var(--font-body);font-size:var(--label-size);font-weight:var(--label-weight);letter-spacing:var(--label-ls);line-height:1;text-transform:uppercase;border:var(--border-1) solid var(--border-subtle);border-radius:var(--radius-full);padding:var(--space-2) var(--space-3);background:var(--card);color:var(--foreground);white-space:nowrap}
+
+/* Field = Label + Input/Textarea + Description/Error */
+.field{display:grid;gap:var(--space-2)}
+.field-label{font-family:var(--font-body);font-size:var(--eyebrow-size);line-height:1;color:var(--text-accent)}
+.input{width:100%;min-height:44px;padding:var(--space-3) var(--space-4);font-family:var(--font-body);font-size:var(--body-size);color:var(--foreground);background:var(--card);border:var(--border-1-5) solid var(--border-subtle);border-radius:var(--radius-lg);transition:background .2s,border-color .2s}
+.input::placeholder{color:var(--muted-foreground)}
+.input:hover{background:var(--secondary)}
+.input:focus-visible{outline:none;border-color:var(--ring);box-shadow:0 0 0 var(--border-2) var(--ring)}
+.input[aria-invalid="true"]{border-color:var(--destructive);border-width:var(--border-3)}
+textarea.input{min-height:120px;resize:vertical}
+.field-error{font-size:var(--caption-size);color:var(--destructive)}
+.check{display:flex;gap:var(--space-3);align-items:center;font-size:var(--body-sm-size);color:var(--text-secondary);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--primary)}
+
+/* hatched placeholder for images that are still to come */
+.ph{display:grid;place-items:center;text-align:center;font-family:var(--font-body);font-size:var(--eyebrow-size);color:var(--muted-foreground);background:repeating-linear-gradient(-45deg,var(--secondary) 0 14px,var(--muted) 14px 15px,var(--card) 15px 28px)}

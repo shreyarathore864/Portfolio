@@ -1,0 +1,41 @@
+.process{background-color:var(--background)}
+.pr-board{position:relative;margin-top:var(--space-12);height:520px}
+.pr-wave{position:absolute;inset:0;width:100%;height:480px;overflow:visible}
+.pr-track,.pr-line{fill:none;stroke-width:4;stroke-linecap:round}
+.pr-track{stroke:var(--border-subtle)}
+.pr-line{stroke:var(--primary);stroke-dasharray:1;transition:stroke-dashoffset .15s linear}
+.is-glide .pr-line{transition:stroke-dashoffset .7s cubic-bezier(.4,.1,.2,1)}
+.pr-dot{fill:var(--card);stroke:var(--foreground);stroke-width:3;transition:fill .3s;cursor:pointer}
+.pr-dot.is-on{fill:var(--primary)}
+.pr-steps{list-style:none;margin:0;padding:0}
+.pr-step{cursor:pointer;position:absolute;left:calc(var(--x) / 1230 * 100% - 95px);top:0;width:190px;display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-4) var(--space-4) var(--space-5);background:var(--card);box-shadow:var(--shadow-soft-md);transform:rotate(var(--rot));opacity:.45;transition:opacity .4s,transform .35s cubic-bezier(.2,1.3,.4,1),box-shadow .3s}
+.pr-step.is-low{top:370px}
+.pr-step:not(.is-low){top:0}
+.pr-step.is-on{opacity:1}
+.pr-img{transition:transform .35s cubic-bezier(.2,1.6,.4,1);position:absolute;z-index:1;right:calc(var(--space-4) * -1);top:calc(var(--space-10) * -1);height:auto;filter:drop-shadow(0 6px 6px var(--shadow-soft));pointer-events:none}
+.pr-no{font-family:var(--font-body);font-size:var(--eyebrow-size);line-height:1;color:var(--text-accent)}
+.pr-name{font-family:var(--font-heading);font-size:var(--heading-card-size);line-height:var(--heading-card-lh)}
+.pr-q{font-size:var(--body-sm-size);line-height:var(--body-sm-lh);color:var(--text-secondary)}
+@media (max-width:1023px){
+.pr-board{height:auto;padding-left:var(--space-12)}
+.pr-wave{display:none}
+.pr-board::before{content:"";position:absolute;left:var(--space-4);top:0;bottom:0;border-left:var(--border-3) dashed var(--primary)}
+.pr-step,.pr-step.is-low,.pr-step:not(.is-low){position:relative;left:auto;top:auto;width:auto;max-width:420px;margin-bottom:var(--space-10);opacity:1}
+.pr-step::before{content:"";position:absolute;left:calc(var(--space-12) * -1 + var(--space-4) - 9px);top:var(--space-5);width:18px;height:18px;border-radius:var(--radius-full);background:var(--primary);border:var(--border-3) solid var(--foreground)}
+.pr-img{right:calc(var(--space-2) * -1);top:calc(var(--space-6) * -1);max-width:80px}
+}
+
+.pr-hit{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-1);width:100%;cursor:pointer}
+.pr-hit:focus-visible{outline:var(--border-2) dashed var(--ring);outline-offset:var(--space-2)}
+.pr-step:hover,.pr-step:focus-within{opacity:1;transform:rotate(0deg) translateY(-6px);box-shadow:var(--shadow-soft-lg)}
+.pr-step:hover .pr-img,.pr-step:focus-within .pr-img{transform:rotate(9deg) scale(1.1) translateY(-4px)}
+.pr-step.is-active{opacity:1;transform:rotate(0deg) translateY(-6px) scale(1.03);box-shadow:0 0 0 3px var(--primary),var(--shadow-soft-lg)}
+.pr-step.is-active .pr-img{animation:pr-wiggle .7s ease both}
+.pr-dot.is-active{stroke:var(--primary);stroke-width:5}
+.pr-pin{position:absolute;z-index:2;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:var(--radius-full);background:var(--primary);border:3px solid #fff;box-shadow:var(--shadow-soft-sm);pointer-events:none}
+.pr-pin::after{content:"";position:absolute;inset:-9px;border-radius:inherit;border:2px solid var(--primary);animation:pr-pulse 1.8s ease-out infinite}
+.is-glide .pr-pin{transition:left .7s cubic-bezier(.4,.1,.2,1),top .7s cubic-bezier(.4,.1,.2,1)}
+@keyframes pr-pulse{from{opacity:.7;transform:scale(.6)}to{opacity:0;transform:scale(1.5)}}
+@keyframes pr-wiggle{0%{transform:rotate(0)}30%{transform:rotate(-12deg) scale(1.12)}60%{transform:rotate(8deg) scale(1.08)}100%{transform:rotate(0) scale(1)}}
+@media (max-width:1023px){.pr-pin{display:none}.pr-step:hover,.pr-step:focus-within{transform:none}.pr-step.is-active{transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.pr-pin::after{animation:none}.pr-step.is-active .pr-img{animation:none}}

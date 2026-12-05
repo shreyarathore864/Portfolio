@@ -1,0 +1,21 @@
+.sites{background-color:var(--secondary);padding:var(--section-y) 0;overflow:hidden}
+.sites .container{padding:0 var(--container-x)}
+.sites-row{margin-top:var(--space-12);padding:var(--space-6) 0 var(--space-12);overflow:hidden}
+.sites-track{display:flex;width:max-content;list-style:none;margin:0;padding:0;animation:sites-mq 55s linear infinite}
+.sites-row:hover .sites-track,.sites-row:focus-within .sites-track{animation-play-state:paused}
+.sites-track li{flex:0 0 auto;margin-right:var(--space-10);transform:rotate(var(--r))}
+.site-card{display:flex;flex-direction:column;width:min(460px,80vw);background:#fff;color:var(--foreground);border:0;border-radius:var(--radius-xl);box-shadow:var(--shadow-hard-md);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.site-card:hover{transform:translateY(calc(var(--space-2) * -1));color:var(--foreground)}
+.site-card:focus-visible{outline:var(--border-3) solid var(--ring);outline-offset:var(--space-1)}
+.site-bar{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-4);background:#fff;border-bottom:var(--border-1) solid var(--border-subtle)}
+.site-bar i{width:10px;height:10px;border-radius:var(--radius-full);background:var(--foreground)}
+.site-bar i:nth-child(2){opacity:.6}.site-bar i:nth-child(3){opacity:.3}
+.site-url{flex:1;margin-left:var(--space-2);padding:var(--space-1) var(--space-3);font-size:var(--caption-size);background:var(--secondary);border:var(--border-1) solid var(--border-subtle);border-radius:var(--radius-full);color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-shot{aspect-ratio:16/10;width:100%;display:block;object-fit:cover;object-position:center}
+.site-body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);padding:var(--space-5) var(--space-6) var(--space-6)}
+.site-name{font-family:var(--font-heading);font-size:var(--heading-card-size);line-height:var(--heading-card-lh)}
+.site-desc{font-size:var(--body-sm-size);line-height:var(--body-sm-lh);color:var(--text-secondary)}
+.site-link{margin-top:var(--space-1)}
+.site-card:hover .lt-a,.site-card:focus-visible .lt-a{transform:translateX(6px)}
+@keyframes sites-mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.sites-track{animation:none}.sites-row{overflow-x:auto}}

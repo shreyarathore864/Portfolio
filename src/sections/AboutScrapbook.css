@@ -1,0 +1,62 @@
+/* About — "Designer pass": a real lanyard + card (photo mock-up) with member-card styling
+   (bold title, mono labels, script values), on white with soft dots. */
+@font-face{font-family:"Archivo Black";src:url("/fonts/archivo-900.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("/fonts/plex-mono-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Allura";src:url("/fonts/allura-400.woff2") format("woff2");font-weight:400;font-display:swap}
+
+.ab-root{--ab-mono:"Plex Mono",ui-monospace,monospace;--ab-script:"Allura",cursive;--ab-red:var(--primary);
+  position:relative;width:100%;padding:var(--section-y) var(--container-x);color:var(--foreground);overflow:hidden;
+  background-color:var(--secondary);background-image:radial-gradient(var(--grain) 1.1px,transparent 1.6px);background-size:24px 24px}
+.ab-root.grain{background-color:var(--secondary)}
+.ab-wrap{position:relative;max-width:var(--container-default);margin:0 auto;display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:var(--space-16);align-items:center}
+
+/* badge column: the strap starts at the very top of the section */
+.ab-badge-col{position:relative;display:flex;justify-content:center;align-self:center;padding-top:var(--space-6)}
+.ab-swing{position:relative;display:flex;flex-direction:column;align-items:center;width:min(360px,80vw,calc((100svh - 160px) * 0.6248));transform-origin:50% -25%;animation:ab-sway 6s ease-in-out infinite;z-index:1}
+.ab-badge-col:hover .ab-swing{animation-duration:2s}
+@keyframes ab-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.ab-swing{animation:none}}
+
+/* strap: the top of the photo's lanyard, repeated up to the top of the section */
+.ab-strap{display:none;width:20.65%;height:0;background-repeat:repeat-y;background-size:100% auto;margin-bottom:-1px}
+.ab-badge{position:relative;width:100%;margin-top:-41.98%;filter:drop-shadow(0 18px 30px rgba(20,20,20,.16)) drop-shadow(0 3px 6px rgba(20,20,20,.08))}
+.ab-badge-img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}
+
+/* the printed card, laid over the blank card of the photo (card = 16.2%..83.8% wide, 26.23%..94.5% tall) */
+.ab-card{position:absolute;left:16.2%;width:67.6%;top:26.23%;height:68.25%;container-type:size;color:#1a1a1a}
+.ab-card-in{position:absolute;inset:0;padding:16cqw 8cqw 7cqw;display:flex;flex-direction:column}
+.ab-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:4cqw}
+.ab-pass{margin:0;font-family:"Archivo Black",var(--font-heading);font-weight:900;font-size:12.5cqw;line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:var(--ab-red);max-width:100%}
+.ab-no{position:absolute;top:8cqw;right:8cqw;font-family:var(--ab-mono);font-size:3.2cqw;letter-spacing:.06em;color:var(--ab-red);white-space:nowrap}
+.ab-sub{margin:3cqw 0 0;font-family:var(--ab-mono);font-size:3cqw;letter-spacing:.06em;text-transform:uppercase;color:var(--ab-red);opacity:.85}
+.ab-card-mid{position:relative;display:flex;gap:3cqw;margin-top:6cqw;flex:1}
+.ab-fields{margin:0;flex:1;display:flex;flex-direction:column;gap:1.4cqw;position:relative;z-index:1}
+.ab-fields dt{font-family:var(--ab-mono);font-size:3.2cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--ab-red)}
+.ab-fields dd{margin:0 0 .8cqw;font-family:var(--ab-script);font-size:8.6cqw;line-height:1.15;color:#1a1a1a;white-space:nowrap;border-bottom:1px solid rgba(20,20,20,.25);padding-bottom:.4cqw}
+.ab-pic{position:relative;flex:0 0 37cqw;height:48cqw;align-self:flex-start;margin-top:4cqw;border-radius:3.5cqw;border:1px solid rgba(20,20,20,.35);padding:1.6cqw;background:#fff;transform:rotate(-1.5deg);z-index:2}
+.ab-pic img{width:100%;height:100%;object-fit:cover;border-radius:2cqw;display:block}
+.ab-pic-ph{display:grid;place-items:center;height:100%;font-family:var(--ab-mono);font-size:3cqw;color:var(--muted-foreground)}
+.ab-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:4cqw;margin-top:auto}
+.ab-holder{margin:0;max-width:62%;font-family:var(--ab-mono);font-size:2.8cqw;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--ab-red)}
+.ab-seal{display:flex;flex-direction:column;align-items:center;gap:1.4cqw}
+.ab-ring{display:grid;place-items:center;width:17cqw;height:17cqw;border:1.1cqw solid var(--ab-red);border-radius:50%;font-family:var(--ab-script);font-size:10cqw;line-height:1;color:var(--ab-red);padding-top:1.5cqw}
+.ab-code{font-family:var(--ab-mono);font-size:2.6cqw;letter-spacing:.06em;color:var(--ab-red)}
+
+
+/* story */
+.ab-story{position:relative;max-width:620px;padding-top:var(--space-6)}
+.ab-sparkles{position:absolute;width:56px;left:-46px;top:-34px;pointer-events:none}
+.ab-title{margin:0 0 var(--space-5);font-family:var(--font-heading);font-size:var(--heading-section-size);line-height:var(--heading-section-lh);color:var(--foreground)}
+.ab-lead{margin:0 0 var(--space-4);font-family:var(--font-body);font-size:var(--body-lg-size);line-height:var(--body-lg-lh);color:var(--foreground)}
+.ab-body{margin:0 0 var(--space-6);font-family:var(--font-body);font-size:var(--body-lg-size);line-height:var(--body-lg-lh);color:var(--foreground)}
+.ab-ph{margin:0 0 var(--space-6);font-family:var(--font-body);font-size:var(--body-size);line-height:var(--body-lh);color:var(--muted-foreground);opacity:.8}
+.ab-cta{margin-top:var(--space-2)}
+
+/* tablet + phone: badge on top, story below */
+@media (max-width:899px){
+  .ab-wrap{grid-template-columns:1fr;gap:var(--space-10)}
+  .ab-badge-col{align-self:auto}
+  .ab-swing{width:min(320px,78vw)}
+  .ab-story{max-width:none}
+  .ab-sparkles{left:auto;right:0;top:-30px}
+}
